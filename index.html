@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Daymark — Habit tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Daymark home"><span class="brand-mark">d</span><span>daymark</span></a>
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav><a class="nav-link active" href="#today"><span class="nav-icon">◷</span>Today</a><a class="nav-link" href="#weekly"><span class="nav-icon">▦</span>Weekly view</a></nav>
+        <div class="sidebar-bottom"><div class="quote-mark">“</div><p>Small steps, repeated daily, become remarkable things.</p><span>YOUR DAILY REMINDER</span></div>
+        <div class="profile"><span class="avatar">Y</span><div><strong>Your space</strong><small>Personal tracker</small></div><span class="more">···</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar"><span class="breadcrumb">My space <span>/</span> <strong>Today</strong></span><div class="top-actions"><span class="today-date" id="today-date"></span><label class="theme-control"><span class="theme-icon" aria-hidden="true">◐</span><select id="theme-select" aria-label="Color theme"><option value="light">Bright</option><option value="dark">Dark</option></select></label><span class="profile-avatar">Y</span></div></header>
+        <section class="welcome" id="today">
+          <div><div class="eyebrow"><span class="sun-icon">✳</span> YOUR DAILY PRACTICE</div><h1>A little better,<br class="mobile-break" /> every day.</h1><p class="welcome-copy">Show up for yourself. The rest will follow.</p></div>
+          <div class="week-card" aria-label="This week's overview"><div class="week-card-top"><span>THIS WEEK</span><span class="week-spark">↗</span></div><div class="week-number"><strong id="week-total">0</strong><span>days completed</span></div><div class="week-meter"><div id="week-meter-fill"></div></div><div class="week-caption" id="week-caption">A fresh week is waiting</div></div>
+        </section>
+
+        <section class="habit-section" aria-labelledby="habits-title">
+          <div class="section-heading"><div><div class="section-kicker">YOUR ROUTINE</div><h2 id="habits-title">Today's habits <span class="count-pill" id="habit-count">0</span></h2></div><button class="add-button" id="show-form"><span>＋</span> Add a habit</button></div>
+          <form class="add-form hidden" id="habit-form"><label>Habit name<input id="habit-name" type="text" maxlength="60" placeholder="e.g. Read for 20 minutes" required /></label><label>Category<select id="habit-category"><option>Health</option><option>Mindfulness</option><option>Learning</option><option>Productivity</option><option>Other</option></select></label><button class="save-button" type="submit">Add habit</button><button class="cancel-button" id="cancel-form" type="button">Cancel</button></form>
+          <div class="filters" id="filters" aria-label="Filter habits by category"></div>
+          <div class="habit-list" id="habit-list"></div>
+          <div class="empty-state hidden" id="empty-state"><div class="empty-art"><span>✳</span></div><h3>Your next chapter starts here.</h3><p>Add a small habit you’d like to make part of your day.</p><button class="empty-add" id="empty-add">＋ Create your first habit</button></div>
+        </section>
+
+        <section class="weekly-section" id="weekly"><div class="section-heading weekly-heading"><div><div class="section-kicker">THE BIG PICTURE</div><h2>Your week, at a glance</h2></div><span class="week-date-range" id="week-range"></span></div><div class="weekly-card"><div class="week-grid" id="week-grid"></div><div class="weekly-footer"><span><i class="legend-dot"></i> Completed</span><span id="weekly-summary"></span></div></div></section>
+        <footer class="footer"><span>Made for the person you’re becoming.</span><span>Progress, not perfection <b>✳</b></span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
